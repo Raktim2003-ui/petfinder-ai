@@ -8,28 +8,30 @@ const HomeLandingContainer = (props) => {
   const scrollToTop = () => {
     window.scrollTo(0, 0);
   };
-  return (
+    return (
     <div className="home-container">
       <div className="homeContainer-left">
         <div>
-          <p className="home-title">
+          <div className="home-title">
             <div className="home-titlePlusPng">
-            <p>Your Pets </p><img src={homepageDog} alt="Dog sitting"/>
+              <p>Your Pets </p>
+              <img src={homepageDog} alt="Dog sitting" />
             </div>
             Are Our
             <br />
             Priority
-          </p>
-          <p className="home-second-para">
-            {props.description}
-          </p>
+          </div>
+          <p className="home-second-para">{props.description}</p>
         </div>
         <div className="adopt-btn">
-          <Link to='./pets'><button className="Home-button" onClick={scrollToTop}><p>Adopt a Pet</p><img src={footPrint} alt="footprint" /></button></Link>
+          <Link to="/pets" className="Home-button" onClick={scrollToTop}>
+            <span>Adopt a Pet</span>
+            <img src={footPrint} alt="footprint" />
+          </Link>
         </div>
       </div>
       <div className="homeContainer-right">
-        <img src={girlHoldingADog} alt='Girl holding a Dog'/>
+        <img src={girlHoldingADog} alt="Girl holding a Dog" />
       </div>
     </div>
   );

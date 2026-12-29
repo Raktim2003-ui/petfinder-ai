@@ -74,7 +74,7 @@ otpSchema.statics.genOtp = async function (name, email, password) {
   const mailOptions = {
     from: process.env.EMAIL_USER,
     to: email,
-    subject: 'PawFinds - Your OTP Code',
+    subject: 'PetFinds - Your OTP Code',
     text: `Dear ${name},\n\nYour OTP code is: ${otp}\n\nIt will expire in 10 minutes.`
   };
 
@@ -158,7 +158,7 @@ otpSchema.statics.forgotOtp = async function (email) {
   const mailOptions = {
     from: process.env.EMAIL_USER,
     to: email,
-    subject: 'PawFinds - Reset Your Password',
+    subject: 'PetFinds - Reset Your Password',
     text: `Dear ${exists.name},\n\nYou requested to reset your password. Your OTP code is: ${otp}\n\nPlease use this code within 10 minutes to reset your password.\n\nIf you did not request this, please ignore this email.`
   };
 

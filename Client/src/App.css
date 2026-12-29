@@ -46,13 +46,13 @@
 
 .navbar-links li {
     display: inline;
-    margin: 0 10px;
+    margin: 0 4px;
 }
 
 .navbar-links li>* {
     text-decoration: none;
     border: 2px var(--white) solid;
-    padding: 5px 15px;
+    padding: 5px 8px;
     font-family: 'Oxygen', sans-serif;
     font-weight: bold;
     font-size: 15px;
@@ -372,13 +372,13 @@
 
 .navbar-links li {
     display: inline;
-    margin: 0 10px;
+    margin: 0 4px;
 }
 
 .navbar-links li>* {
     text-decoration: none;
     border: 2px var(--white) solid;
-    padding: 5px 15px;
+    padding: 5px 8px;
     font-family: 'Oxygen', sans-serif;
     font-weight: bold;
     font-size: 15px;

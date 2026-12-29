@@ -52,8 +52,8 @@ UserSchema.statics.signup = async function (name, email, password) {
     const mailOptions = {
         from: process.env.EMAIL_USER,
         to: email,
-        subject: 'Welcome to PawFinds!',
-        text: `Dear ${name},\n\nWelcome to PawFinds!\n\nThank you for signing up. You can now explore our platform to give a pet to a center or adopt a pet from our center. We are thrilled to have you join our community of pet lovers.\n\nIf you have any questions or need assistance, feel free to contact us.\n\nBest regards,\nThe PawFinds Team`
+        subject: 'Welcome to PetFinds!',
+        text: `Dear ${name},\n\nWelcome to PetFinds!\n\nThank you for signing up. You can now explore our platform to give a pet to a center or adopt a pet from our center. We are thrilled to have you join our community of pet lovers.\n\nIf you have any questions or need assistance, feel free to contact us.\n\nBest regards,\nThe PetFinds Team`
     };
 
     try {

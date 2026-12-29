@@ -31,8 +31,8 @@ const postPetRequest = async (req, res) => {
   const mailOptions = {
       from: process.env.EMAIL_USER,
       to: email,
-      subject: 'Pet Submission Received - PawFinds',
-      text: `Dear ${name},\n\nThank you for submitting your pet to PawFinds for adoption.\n\nWe have received your request, and our admin team is currently reviewing it. Once approved, your pet will be listed on our platform, making it available for adoption by our community of pet lovers.\n\nWe appreciate your patience and will notify you once your pet's listing is live.\n\nIf you have any questions or need assistance, feel free to contact us.\n\nBest regards,\nThe PawFinds Team`
+      subject: 'Pet Submission Received - PetFinds',
+      text: `Dear ${name},\n\nThank you for submitting your pet to PetFinds for adoption.\n\nWe have received your request, and our admin team is currently reviewing it. Once approved, your pet will be listed on our platform, making it available for adoption by our community of pet lovers.\n\nWe appreciate your patience and will notify you once your pet's listing is live.\n\nIf you have any questions or need assistance, feel free to contact us.\n\nBest regards,\nThe PetFinds Team`
   };
   
   try {
@@ -70,8 +70,8 @@ const approveRequest = async (req, res) => {
   const mailOptions = {
       from: process.env.EMAIL_USER,
       to: pet.email,
-      subject: 'Your Pet is Now Live on PawFinds!',
-      text: `Dear ${pet.name} Owner,\n\nGreat news! Your pet has been approved and is now live on the PawFinds platform.\n\nPet lovers in our community can now view and adopt your pet. Thank you for contributing to our community and helping pets find new homes.\n\nYou can view your pet's listing on our website by logging into your account.\n\nIf you have any questions or need further assistance, feel free to contact us.\n\nBest regards,\nThe PawFinds Team`
+      subject: 'Your Pet is Now Live on PetFinds!',
+      text: `Dear ${pet.name} Owner,\n\nGreat news! Your pet has been approved and is now live on the PetFinds platform.\n\nPet lovers in our community can now view and adopt your pet. Thank you for contributing to our community and helping pets find new homes.\n\nYou can view your pet's listing on our website by logging into your account.\n\nIf you have any questions or need further assistance, feel free to contact us.\n\nBest regards,\nThe PetFinds Team`
   };
   
   try {
@@ -126,8 +126,8 @@ const deletePost = async (req, res) => {
   const mailOptions = {
       from: process.env.EMAIL_USER,
       to: pet.email,
-      subject: 'Pet Submission Removed - PawFinds',
-      text: `Dear ${pet.name},\n\nWe wanted to inform you that your pet submission has been removed from the PawFinds platform by our admin team.\n\nIf you have any questions or would like to understand more about this decision, please feel free to reach out to us.\n\nWe appreciate your understanding.\n\nBest regards,\nThe PawFinds Team`
+      subject: 'Pet Submission Removed - PetFinds',
+      text: `Dear ${pet.name},\n\nWe wanted to inform you that your pet submission has been removed from the PetFinds platform by our admin team.\n\nIf you have any questions or would like to understand more about this decision, please feel free to reach out to us.\n\nWe appreciate your understanding.\n\nBest regards,\nThe PetFinds Team`
   };
   
   try {

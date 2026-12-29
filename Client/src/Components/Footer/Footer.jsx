@@ -7,8 +7,8 @@ const Footer = (props) => {
     <footer className="footer">
       <div>
         <Link className="logo-container" to="/">
-          <img className="navbar-logo" src={logo} alt="PawFinds Logo" />
-          <p>{props.title}</p>
+          <img className="navbar-logo" src={logo} alt="PetFinds Logo" />
+          <p>PetFinds</p>
         </Link>
       </div>
       <div className="below-footer">

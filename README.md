@@ -3,22 +3,22 @@ for client folder:--  use npm install-->to install all dependencies
 for server folder:-- use npm install--->to install all dependencies in server
 
 
-# PawFinds v2.0: A Pet Adoption System | MERN Stack Portfolio with JWT Auth, OTP Verification & Admin Panel
-PawFinds is a website where users can either give a pet up for adoption or adopt one. The admin decides if a pet can be put up for adoption and reviews adoption applications. This new version includes JWT authentication, OTP verification, user profiles, and an enhanced admin dashboard with data visualization.
+# PetFinds v2.0: A Pet Adoption System | MERN Stack Portfolio with JWT Auth, OTP Verification & Admin Panel
+PetFinds is a website where users can either give a pet up for adoption or adopt one. The admin decides if a pet can be put up for adoption and reviews adoption applications. This new version includes JWT authentication, OTP verification, user profiles, and an enhanced admin dashboard with data visualization.
 
 # 🌐 Deployed Version:
-[Click to visit the deployed version](https://pawfinds-v2.onrender.com/)
+[Click to visit the deployed version](https://PetFinds-v2.onrender.com/)
 
-[Click to get older version PawFinds V1.0 ](https://github.com/KaShiekzmi/PawFinds-A-Pet-Adoption-System-MERN-Stack-Portfolio-with-Admin-Panel)
+[Click to get older version PetFinds V1.0 ](https://github.com/KaShiekzmi/PetFinds-A-Pet-Adoption-System-MERN-Stack-Portfolio-with-Admin-Panel)
 
-### Watch PawFinds in Action
+### Watch PetFinds in Action
 
 [![Watch the video](https://github.com/user-attachments/assets/62fadd25-ea4f-46af-940b-5bab522e0e89)](https://youtu.be/SCcAGzNVuu8?si=m4Hex9oKHttvYLoj)
 
-Click the image above to watch a demo of PawFinds on YouTube.
+Click the image above to watch a demo of PetFinds on YouTube.
 
 ## Introduction
-PawFinds connects pet lovers with pets in need of a home. This platform simplifies pet adoption with a user-friendly experience, now with enhanced security and functionality.
+PetFinds connects pet lovers with pets in need of a home. This platform simplifies pet adoption with a user-friendly experience, now with enhanced security and functionality.
 
 ## New Features (V2.0)
  - JWT Authentication: Users are securely authenticated with JSON Web Tokens (JWT).
@@ -29,16 +29,16 @@ PawFinds connects pet lovers with pets in need of a home. This platform simplifi
 ## General Features
 - Users can submit a pet for adoption by filling out a form.
 - Admin reviews adoption submissions and can approve or reject them.
-- Approved pets are listed on PawFinds for potential adopters to view.
+- Approved pets are listed on PetFinds for potential adopters to view.
 - Users interested in adopting a pet fill out an application form.
 - Admin evaluates adoption applications to select the most suitable adopter.
 - Admin maintains a history of adopted pets and their new owners.
 - User can browse and search for available pets for adoption.
 - They can filter pets based on pet type i.e. dog, cat, fish, etc.
-- PawFinds offer detailed pet profiles with photos and descriptions.
+- PetFinds offer detailed pet profiles with photos and descriptions.
 
 ## Technology Stack
-PawFinds is built using the MERN stack (MongoDB, Express.js, React, Node.js) with added JWT authentication and OTP verification.
+PetFinds is built using the MERN stack (MongoDB, Express.js, React, Node.js) with added JWT authentication and OTP verification.
 
 ## **Please Note: This Project Is Designed for Laptop Screens**
 Kindly be aware that this project is optimized for laptop screens and is not responsive for mobile or tablet devices.
@@ -46,10 +46,10 @@ Kindly be aware that this project is optimized for laptop screens and is not res
 ## Installation
 Follow these steps to set up the project locally:
 
-1. Clone the repository: `git clone https://github.com/KaShiekzmi/PawFinds-v2.0-JWT-OTP-Admin-Dashboard.git`
+1. Clone the repository: `git clone https://github.com/KaShiekzmi/PetFinds-v2.0-JWT-OTP-Admin-Dashboard.git`
 2. Install dependencies: `npm install`
 3. Create a .env file in the server directory with the following variables:
-   - mongooseURL=mongodb+srv://username:password@cluster-url.mongodb.net/?retryWrites=true&w=majority&appName=pawfinds-pet-adoption-system
+   - mongooseURL=mongodb+srv://username:password@cluster-url.mongodb.net/?retryWrites=true&w=majority&appName=PetFinds-pet-adoption-system
    - SECRET=your_jwt_secret_key (Any random string of any length)
    - EMAIL_USER=your_email@example.com
    - EMAIL_APP_PASS=your_email_app_password
@@ -77,7 +77,7 @@ To enable your app to send emails through your Gmail account, you’ll need to g
 - Ensure you have Node.js and npm installed on your machine.
 
 ## Contributing
-We welcome contributions to improve PawFinds! To contribute, follow these steps:
+We welcome contributions to improve PetFinds! To contribute, follow these steps:
 - Fork the repository.
 - Create a new branch: git checkout -b feature-new-feature
 - Make your changes and commit them: git commit -m 'Add new feature'

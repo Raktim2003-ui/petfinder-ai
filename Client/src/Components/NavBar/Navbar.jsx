@@ -17,8 +17,8 @@ const Navbar = (props) => {
     <div className="navbar-container">
       <div>
         <Link className="logo-container" to="/">
-          <img className="navbar-logo" src={logo} alt="PawFinds Logo" />
-          <p>{props.title}</p>
+          <img className="navbar-logo" src={logo} alt="PetFinds Logo" />
+          <p>PetFinds</p>
         </Link>
       </div>
       <div>
@@ -31,6 +31,9 @@ const Navbar = (props) => {
           </li>
           <li>
             <Link to="/pets">Pets</Link>
+          </li>
+          <li>
+            <Link to="/matchmaker">AI Pet Matchmaker</Link>
           </li>
           <li>
             <Link to="/profile">Profile</Link>

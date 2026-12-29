@@ -9,6 +9,7 @@ const userRouter = require('./Routes/UserRoute')
 const OtpRouter = require('./Routes/OtpRoute')
 const requireAuth = require('./Middleware/requireAuth')
 const DashboardRouter = require('./Routes/DashboardRoute')
+const aiRouter = require('./Routes/AiRoute')
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use('/dashboard', DashboardRouter)
 app.use(requireAuth)
 app.use(petRouter)
 app.use('/form', AdoptFormRoute)
+app.use('/ai',aiRouter)
 
 mongoose.connect(process.env.mongooseURL)
     .then(() => {

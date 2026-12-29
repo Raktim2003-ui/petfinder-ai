@@ -10,15 +10,16 @@ import AdoptForm from "./Components/AdoptForm/AdoptForm";
 import AdminLogin from "./Components/AdminPanel/AdminLogin";
 import Profile from "./Components/Profile/Profile";
 import Auth from "./Components/Auth/Auth";
+import PetMatchmaker from './Components/NavBar/PetMatchmaker'
 import { useAuthContext } from './hooks/UseAuthContext';
 import "./App.css";
 import FourOhFourPage from "./Components/404/FourOhFourPage";
 
 const Layout = ({ children }) => (
   <>
-    <Navbar title="PawFinds" />
+    <Navbar title="PetFinds" />
     {children}
-    <Footer title="PawFinds" />
+    <Footer title="PetFinds" />
   </>
 );
 
@@ -68,6 +69,16 @@ const App = () => {
             <ProtectedRoute user={user}>
               <Layout>
                 <Pets />
+              </Layout>
+            </ProtectedRoute>
+          } 
+        />
+          <Route 
+          path="/matchmaker" 
+          element={
+            <ProtectedRoute user={user}>
+              <Layout>
+                <PetMatchmaker />
               </Layout>
             </ProtectedRoute>
           } 
