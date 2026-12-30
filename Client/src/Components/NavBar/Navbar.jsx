@@ -1,55 +1,50 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import logo from "./images/logo.png";
 import { useLogout } from "../../hooks/useLogout";
 import { useAuthContext } from "../../hooks/UseAuthContext";
 
-const Navbar = (props) => {
-  const {logout} = useLogout()
-  const {user} = useAuthContext()
+const Navbar = () => {
+  const { logout } = useLogout();
+  const { user } = useAuthContext();
   
-  const handleLogout = async (e) => {
-    e.preventDefault();
-    await logout()
-  }
+  const handleLogout = () => {
+    logout();
+  };
 
   return (
-    <div className="navbar-container">
-      <div>
-        <Link className="logo-container" to="/">
-          <img className="navbar-logo" src={logo} alt="PetFinds Logo" />
-          <p>PetFinds</p>
-        </Link>
-      </div>
-      <div>
-        <ul className="navbar-links">
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/services">Services</Link>
-          </li>
-          <li>
-            <Link to="/pets">Pets</Link>
-          </li>
-          <li>
-            <Link to="/matchmaker">AI Pet Matchmaker</Link>
-          </li>
-          <li>
-            <Link to="/profile">Profile</Link>
-          </li>
-          <li>
-            <Link to="/contact">Contact Us</Link>
-          </li>
-        </ul>
-      </div>
+    <nav className="navbar-container" aria-label="Main navigation">
+      <Link className="logo-container" to="/" aria-label="PetFinds home">
+        <img className="navbar-logo" src={logo} alt="" />
+        <p>PetFinds</p>
+      </Link>
+      <ul className="navbar-links">
+        <li>
+          <NavLink to="/" end>Home</NavLink>
+        </li>
+        <li>
+          <NavLink to="/services">Services</NavLink>
+        </li>
+        <li>
+          <NavLink to="/pets">Pets</NavLink>
+        </li>
+        <li>
+          <NavLink to="/matchmaker">AI Pet Matchmaker</NavLink>
+        </li>
+        <li>
+          <NavLink to="/profile">Profile</NavLink>
+        </li>
+        <li>
+          <NavLink to="/contact">Contact Us</NavLink>
+        </li>
+      </ul>
       <div className="logout-username">
-        <p>Welcome {user.userName}!</p>
-        <Link to="/services">
-          <button onClick={handleLogout} className="Navbar-button">Logout</button>
-        </Link>
+        <p>Welcome {user?.userName || "User"}!</p>
+        <button type="button" onClick={handleLogout} className="Navbar-button">
+          Logout
+        </button>
       </div>
-    </div>
+    </nav>
   );
 };
 

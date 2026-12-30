@@ -1,47 +1,41 @@
 import React from "react";
 import adoptPet from "./images/adoptPet.png";
 import { Link } from "react-router-dom";
+import "./AdoptSection.css";
 
-const AdoptSection = () => {
-  const scrollToTop = () => {
-    window.scrollTo(0, 0);
-  };
+const steps = [
+  "Fill out an adoption application",
+  "Meet potential pets in person",
+  "Complete the necessary paperwork",
+];
 
-  return (
-    <section className="adopt-section">
-      <h2>Adopt a Pet</h2>
-      <img src={adoptPet} alt="Happy Pet" />
+const AdoptSection = () => (
+  <section className="ad">
+    <h2>Adopt a pet</h2>
+    <p>Adopting a pet is a wonderful way to bring joy and companionship into your life.</p>
+    <img src={adoptPet} alt="Happy pet" />
 
-      <p>
-        Welcome to our pet adoption program! Adopting a pet is a wonderful way
-        to bring joy and companionship into your life.
-      </p>
-
-      <h3>Benefits of Pet Adoption</h3>
+    <div className="ad-card">
+      <h3>Why adopt</h3>
       <ul>
-        <li>Provide a loving home to a pet in need</li>
+        <li>Give a loving home to a pet in need</li>
         <li>Experience the unconditional love of a pet</li>
         <li>Create lasting memories and cherished moments</li>
       </ul>
 
-      <h3>Adoption Process</h3>
+      <h3>How adoption works</h3>
       <ol>
-        <li>Fill out an adoption application</li>
-        <li>Meet potential pets in person</li>
-        <li>Complete the necessary paperwork</li>
+        {steps.map((step) => <li key={step}>{step}</li>)}
       </ol>
 
-      <h3>Responsibilities</h3>
-      <p>
-        Adopting a pet comes with responsibilities, including feeding, grooming,
-        regular exercise, and providing medical care.
-      </p>
+      <h3>Your responsibilities</h3>
+      <p>Feeding, grooming, regular exercise and medical care.</p>
 
-      <Link to="/pets">
-        <button className="cta-button" onClick={scrollToTop}>Find Your Perfect Pet</button>
+      <Link to="/pets" className="ad-button" onClick={() => window.scrollTo(0, 0)}>
+        Find your perfect pet
       </Link>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default AdoptSection;

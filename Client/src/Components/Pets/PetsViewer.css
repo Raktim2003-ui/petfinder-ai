@@ -1,0 +1,19 @@
+.pc { display: flex; flex-direction: column; width: min(310px, 100%); margin: 12px; background: #fff; color: #1d2b29;
+  border: 1px solid #d5e5e0; border-radius: 24px; font-family: "Nunito Sans", sans-serif; }
+.pc-photo { position: relative; }
+.pc-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 23px 23px 0 0; }
+.pc-type { position: absolute; left: 14px; bottom: -14px; padding: 4px 16px; background: #f2a93b; border-radius: 50px; font-weight: 700; }
+.pc-body { display: flex; flex-direction: column; flex: 1; padding: 24px 18px 18px; }
+.pc-body h2 { margin: 0 0 10px; color: #14544c; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.5rem; overflow-wrap: anywhere; }
+.pc dl { margin: 0; }
+.pc dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed #b9d3cc; }
+.pc dt { color: #526662; }
+.pc dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.pc-time { margin: 10px 0 14px; font-size: 0.85rem; color: #526662; }
+.pc-button { margin-top: auto; padding: 12px; font: 700 1rem "Nunito Sans", sans-serif; color: #fff;
+  background: #14544c; border: 0; border-radius: 50px; cursor: pointer; }
+.pc-button:hover { background: #0e3f39; }
+.pc-button:focus-visible { outline: 3px solid #f2a93b; outline-offset: 2px; }
+.pc .popup {
+  z-index: 1000;
+}

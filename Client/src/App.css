@@ -22,12 +22,30 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     padding: 20px 35px;
+    background-color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-logo {
-    margin-left: 10px;
     width: 54px;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .logo-container {
@@ -45,8 +63,7 @@
 }
 
 .navbar-links li {
-    display: inline;
-    margin: 0 4px;
+    display: block;
 }
 
 .navbar-links li>* {
@@ -61,6 +78,13 @@
 }
 
 .navbar-links li>*:hover {
+    border: 2px var(--hoverorange) solid;
+    background-color: var(--hoverorange);
+    color: var(--white);
+    box-shadow: 1.5px 1.5px 3px var(--hoverorange);
+}
+
+.navbar-links li>.active {
     border: 2px var(--hoverorange) solid;
     background-color: var(--hoverorange);
     color: var(--white);
@@ -199,39 +223,6 @@
     margin-top: 20px;
 }
 
-.adopt-section img {
-    margin: 15px 0;
-    max-width: 60%;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
-
-.adopt-section ul {
-    font-family: "Varela Round", sans-serif;
-}
-
-.adopt-section ol {
-    font-family: "Varela Round", sans-serif;
-    color: var(--darkGrey);
-    list-style: none;
-    padding-left: 20px;
-}
-
-.post-pet-section {
-    text-align: center;
-    padding: 50px;
-}
-
-.post-pet-section img {
-    max-width: 60%;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    font-family: "Varela Round", sans-serif;
-    color: var(--orange);
-    font-size: 20px;
-    margin-top: 20px;
-}
-
 .post-pet-section label {
     font-family: "Varela Round", sans-serif;
     color: var(--orange);
@@ -348,12 +339,25 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     padding: 20px 35px;
+    background-color: var(--white);
+    z-index: 100;
 }
 
 .navbar-logo {
-    margin-left: 10px;
     width: 54px;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .logo-container {
@@ -371,8 +375,7 @@
 }
 
 .navbar-links li {
-    display: inline;
-    margin: 0 4px;
+    display: block;
 }
 
 .navbar-links li>* {
@@ -439,6 +442,66 @@
 
     .navbar-container>* {
         margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 1180px) {
+    .navbar-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 14px 24px;
+        row-gap: 10px;
+    }
+
+    .logo-container,
+    .logout-username {
+        flex-shrink: 0;
+    }
+
+    .navbar-links {
+        flex: 1 1 600px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .logo-container {
+        align-self: center;
+    }
+
+    .navbar-links {
+        width: 100%;
+        flex: initial;
+        gap: 6px;
+    }
+
+    .navbar-links li {
+        flex: 1 1 140px;
+        text-align: center;
+    }
+
+    .navbar-links li>* {
+        display: block;
+    }
+
+    .logout-username {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .logout-username>p {
+        max-width: 100%;
+        margin-right: 0;
+        overflow-wrap: anywhere;
+        text-align: center;
     }
 }
 
@@ -920,62 +983,6 @@ body {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-}
-
-.pet-view-card {
-    display: flex;
-    flex-direction: column;
-    margin: 10px 10px;
-    border: 1px solid var(--orange);
-    width: 310px;
-}
-
-.pet-card-pic {
-    max-width: 250px;
-    min-width: 250px;
-}
-
-.pet-card-pic img {
-    width: 310px;
-    height: 180px;
-    object-fit: cover;
-}
-
-.pet-card-details {
-    padding: 5px 10px;
-}
-
-.pet-card-details h2 {
-    font-family: "Varela Round", sans-serif;
-    color: var(--orange);
-    text-align: center;
-    margin: 5px 0;
-}
-
-.pet-card-details p {
-    font-family: "Varela Round", sans-serif;
-    color: var(--orange);
-}
-
-.show-interest-btn {
-    display: flex;
-    justify-content: center;
-}
-
-.show-interest-btn button {
-    font-family: "Varela Round", sans-serif;
-    font-size: 14px;
-    margin: 10px 0;
-    border-radius: 100px;
-    border: none;
-    padding: 8px 15px;
-    color: var(--white);
-    background-color: var(--orange);
-}
-
-.show-interest-btn button:hover {
-    cursor: pointer;
-    background-color: var(--hoverorange);
 }
 
 .popup {

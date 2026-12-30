@@ -1,45 +1,44 @@
 import React, { useState } from 'react';
 import AdoptForm from '../AdoptForm/AdoptForm';
 import { formatDistanceToNow } from 'date-fns';
+import './PetsViewer.css';
 
-const PetsViewer = (props) => {
+const PetsViewer = ({ pet }) => {
   const [showPopup, setShowPopup] = useState(false);
-
-  const togglePopup = () => {
-    setShowPopup(!showPopup);
-  };
-
-  const formatTimeAgo = (updatedAt) => {
-    const date = new Date(updatedAt);
-    return formatDistanceToNow(date, { addSuffix: true });
-  };
+  const togglePopup = () => setShowPopup(!showPopup);
 
   return (
-    <div className='pet-view-card'>
-      <div className='pet-card-pic'>
-        <img src={`${import.meta.env.VITE_API_URL}/images/${props.pet.filename}`} alt={props.pet.name} />
+    <article className='pc'>
+      <div className='pc-photo'>
+        <img src={`${import.meta.env.VITE_API_URL}/images/${pet.filename}`} alt={pet.name} />
+        <span className='pc-type'>{pet.type}</span>
       </div>
-      <div className='pet-card-details'>
-        <h2>{props.pet.name}</h2>
-        <p><b>Type:</b> {props.pet.type}</p>
-        <p><b>Age:</b> {props.pet.age}</p>
-        <p><b>Location:</b> {props.pet.area}</p>
-        <p>{formatTimeAgo(props.pet.updatedAt)}</p>
+
+      <div className='pc-body'>
+        <h2>{pet.name}</h2>
+        <dl>
+          <div><dt>Age</dt><dd>{pet.age}</dd></div>
+          <div><dt>Location</dt><dd>{pet.area}</dd></div>
+        </dl>
+        <p className='pc-time'>
+          Posted {formatDistanceToNow(new Date(pet.updatedAt), { addSuffix: true })}
+        </p>
+        <button type='button' className='pc-button' onClick={togglePopup}>
+          Show interest <i className="fa fa-paw"></i>
+        </button>
       </div>
-      <div className='show-interest-btn'>
-        <button onClick={togglePopup}>Show Interest <i className="fa fa-paw"></i></button>
-      </div>
+
       {showPopup && (
         <div className='popup'>
           <div className='popup-content'>
-            <AdoptForm closeForm={togglePopup} pet={props.pet} />
+            <AdoptForm closeForm={togglePopup} pet={pet} />
           </div>
-          <button onClick={togglePopup} className='close-btn'>
+          <button type='button' onClick={togglePopup} className='close-btn'>
             Close <i className="fa fa-times"></i>
           </button>
         </div>
       )}
-    </div>
+    </article>
   );
 };
 

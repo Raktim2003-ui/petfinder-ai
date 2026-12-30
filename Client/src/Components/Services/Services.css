@@ -1,0 +1,77 @@
+    .main-container.services-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    }
+
+    .toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(320px, 90%);
+    margin: 20px auto;
+    padding: 4px;
+    background: #eee;
+    border-radius: 50px;
+    }
+
+    .toggle button {
+    position: relative;
+    z-index: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: #333;
+    font-weight: 600;
+    cursor: pointer;
+    }
+
+    .toggle button.active {
+    color: #fff;
+    }
+
+    .toggle-slider {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    background: #ff7a00;
+    border-radius: 50px;
+    transition: transform 0.3s ease;
+    }
+
+    .toggle-slider.right {
+    transform: translateX(100%);
+    }
+
+    .services-panel {
+    width: 100%;
+    max-width: 700px;
+    }
+
+    .services-panel[hidden] {
+    display: none;
+    }
+
+    .services-panel .post-pet,
+    .services-panel .adopt-pet {
+    width: 100%;
+    }
+
+    .from-left {
+    animation: slideLeft 0.4s ease;
+    }
+
+    .from-right {
+    animation: slideRight 0.4s ease;
+    }
+
+    @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    }
+
+    @keyframes slideRight {
+    from { opacity: 0; transform: translateX(40px); }
+    }

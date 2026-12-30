@@ -1,224 +1,131 @@
 import React, { useState, useEffect } from "react";
-import postPet from "./images/postPet.png";
 import { useAuthContext } from "../../hooks/UseAuthContext";
+import "./PostPetSection.css";
+
+const emptyPet = { name: "", age: "", area: "", type: "None", justification: "", phone: "" };
 
 const PostPetSection = () => {
-  const { user } = useAuthContext()
-  const [name, setName] = useState(user.userName);
-  const [age, setAge] = useState("");
-  const [area, setArea] = useState("");
-  const [justification, setJustification] = useState("");
-  const [email, setEmail] = useState(user.email);
-  const [phone, setPhone] = useState("");
-  const [formError, setFormError] = useState(false);
-  const [emailError, setEmailError] = useState(false);
-  const [ageError, setAgeError] = useState(false);
-  const [showPopup, setShowPopup] = useState(false);
-  const [type, setType] = useState("None");
+  const { user } = useAuthContext();
+  const [pet, setPet] = useState(emptyPet);
   const [picture, setPicture] = useState(null);
-  const [fileName, setFileName] = useState("");
+  const [preview, setPreview] = useState("");
+  const [error, setError] = useState("");
+  const [showPopup, setShowPopup] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Show the chosen photo, and free the old preview from memory
   useEffect(() => {
-    if (!isSubmitting) {
-      setEmailError(false);
-      setAgeError(false);
-      setFormError(false);
+    if (!picture) {
+      setPreview("");
+      return;
     }
-  }, [isSubmitting]);
+    const url = URL.createObjectURL(picture);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [picture]);
 
-  const togglePopup = () => {
-    setShowPopup(!showPopup);
-  };
-
-  const handleFileChange = (e) => {
-    const selectedFile = e.target.files[0];
-    if (selectedFile) {
-      setPicture(selectedFile);
-      setFileName(selectedFile.name);
-    }
-  };
+  const update = (key) => (e) => setPet({ ...pet, [key]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
 
-    if (
-      !name ||
-      !age ||
-      !area ||
-      !justification ||
-      !email ||
-      !phone ||
-      !fileName ||
-      type === "None" ||
-      ageError
-    ) {
-      setFormError(true);
+    const missing = Object.values(pet).some((v) => !v.trim()) || pet.type === "None";
+    if (missing || !picture) {
+      setError("Fill in every field and add a photo.");
+      return;
+    }
+    if (pet.phone.length !== 10) {
+      setError("Enter a 10-digit phone number.");
       return;
     }
 
+    setError("");
     setIsSubmitting(true);
 
     const formData = new FormData();
-    formData.append("name", name);
-    formData.append("age", age);
-    formData.append("area", area);
-    formData.append("justification", justification);
-    formData.append("email", email);
-    formData.append("phone", phone);
-    formData.append("type", type);
-
-    if (picture) {
-      formData.append("picture", picture);
-    }
+    Object.entries(pet).forEach(([key, value]) => formData.append(key, value));
+    formData.append("email", user.email);
+    formData.append("picture", picture);
 
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/services`, {
         method: "POST",
-        headers: {
-          'Authorization': `Bearer ${user.token}`
-        },
+        headers: { Authorization: `Bearer ${user.token}` },
         body: formData,
       });
+      if (!response.ok) throw new Error("Network response was not ok");
 
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
-      }
-
-      console.log("Form submitted successfully");
-
-      setEmailError(false);
-      setFormError(false);
-      setName("");
-      setAge("");
-      setArea("");
-      setJustification("");
-      setEmail("");
-      setPhone("");
+      setPet(emptyPet);
       setPicture(null);
-      setFileName("");
-      togglePopup();
-    } catch (error) {
-      console.error("Error submitting form:", error);
+      form.reset();
+      setShowPopup(true);
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      setError("Your pet wasn’t posted. Check your connection and try again.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-
   return (
-    <section className="post-pet-section">
-      <h2>Post a Pet for Adoption</h2>
-      <img src={postPet} alt="Pet Looking for a Home" />
+    <section className="pp">
+      <header className="pp-header">
+        <h2>Post a pet for adoption</h2>
+        <p>A clear photo and an honest story help your pet find the right home.</p>
+      </header>
 
-      <form onSubmit={handleSubmit} encType="multipart/form-data">
-        <div className="input-box">
-          <label>Name:</label>
-          <input
-            type="text"
-            value={name}
-          />
+      <form className="pp-form" onSubmit={handleSubmit} noValidate>
+        <label className="pp-photo">
+          {preview ? <img src={preview} alt="Your pet" /> : <span>Add a photo of your pet</span>}
+          <input type="file" accept="image/*" onChange={(e) => setPicture(e.target.files[0] || null)} />
+        </label>
+
+        <div className="pp-grid">
+          <label>Pet name<input value={pet.name} onChange={update("name")} /></label>
+          <label>Pet age<input value={pet.age} onChange={update("age")} placeholder="e.g. 2 years" /></label>
+          <label>Type
+            <select value={pet.type} onChange={update("type")}>
+              <option value="None">Choose a type</option>
+              {["Dog", "Cat", "Rabbit", "Bird", "Fish", "Other"].map((t) => (
+                <option key={t} value={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+          <label>Location<input value={pet.area} onChange={update("area")} /></label>
+          <label className="pp-wide">Why are you rehoming this pet?
+            <textarea rows="4" value={pet.justification} onChange={update("justification")} />
+          </label>
         </div>
 
-        <div className="input-box">
-          <label>Pet Age:</label>
-          <input
-            type="text"
-            value={age}
-            onChange={(e) => { setAge(e.target.value); }}
-          />
-        </div>
-
-        <div className="input-box">
-          <label>Picture:</label>
-          <label className="file-input-label">
-            <span className="file-input-text">
-              {fileName || "Choose a Picture"}
-            </span>
+        <h3>Your contact details</h3>
+        <div className="pp-grid">
+          <label>Email<input type="email" value={user.email} readOnly /></label>
+          <label>Phone number
             <input
-              className="file-input"
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
+              type="tel"
+              inputMode="numeric"
+              value={pet.phone}
+              onChange={(e) => setPet({ ...pet, phone: e.target.value.replace(/\D/g, "").slice(0, 10) })}
             />
           </label>
         </div>
 
-        <div className="input-box">
-          <label>Location:</label>
-          <input
-            type="text"
-            value={area}
-            onChange={(e) => setArea(e.target.value)}
-          />
-        </div>
+        {error && <p className="pp-error" role="alert">{error}</p>}
 
-        <div className="filter-selection-service">
-          <label>Type:</label>
-          <select
-            value={type}
-            onChange={(event) => setType(event.target.value)}
-          >
-            <option value="None">None</option>
-            <option value="Dog">Dog</option>
-            <option value="Cat">Cat</option>
-            <option value="Rabbit">Rabbit</option>
-            <option value="Bird">Bird</option>
-            <option value="Fish">Fish</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div className="input-box">
-          <h3>Justification for giving a pet</h3>
-          <textarea
-            rows="4"
-            value={justification}
-            onChange={(e) => setJustification(e.target.value)}
-          ></textarea>
-        </div>
-
-        <h3>Contact Information</h3>
-
-        <div className="input-box">
-          <label>Email:</label>
-          <input
-            type="text"
-            value={email}
-          />
-        </div>
-
-        <div className="input-box">
-          <label>Ph.No:</label>
-          <input
-            type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
-        </div>
-
-        {emailError && (
-          <p className="error-message">Please provide a valid email address.</p>
-        )}
-        {formError && (
-          <p className="error-message">Please fill out all fields correctly.</p>
-        )}
-
-        <button type="submit" className="cta-button" disabled={isSubmitting}>
-          {isSubmitting ? "Submitting..." : "Submit Your Pet"}
+        <button type="submit" className="pp-submit" disabled={isSubmitting}>
+          {isSubmitting ? "Posting..." : "Post pet"}
         </button>
-
-        {showPopup && (
-          <div className="popup">
-            <div className="popup-content">
-              <h4>Application Submitted; we'll get in touch with you soon.</h4>
-            </div>
-            <button onClick={togglePopup} className="close-btn">
-              Close <i className="fa fa-times"></i>
-            </button>
-          </div>
-        )}
       </form>
+
+      {showPopup && (
+        <div className="pp-popup">
+          <div role="dialog" aria-label="Pet posted">
+            <p>Pet posted. We’ll get in touch with you soon.</p>
+            <button type="button" className="pp-submit" onClick={() => setShowPopup(false)}>Close</button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

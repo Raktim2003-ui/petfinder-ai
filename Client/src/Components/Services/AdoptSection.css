@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap");
+
+.ad { width: 100%; max-width: 640px; margin: 0 auto 40px; text-align: center; font-family: "Nunito Sans", sans-serif; color: #1d2b29; }
+.ad *, .ad *::before { box-sizing: border-box; }
+.ad h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 0 0 8px; color: #14544c; }
+.ad img { display: block; width: 350px; height: 220px; object-fit: cover; margin: 24px auto;  }
+
+.ad-card { background: #fff; padding: clamp(18px, 5vw, 36px); border-radius: 28px; text-align: left; line-height: 1.6; }
+.ad-card h3 { font-size: 1.15rem; color: #14544c; margin: 24px 0 8px; }
+.ad-card h3:first-child { margin-top: 0; }
+.ad-card ul, .ad-card ol { margin: 0; padding-left: 22px; }
+.ad-card li { margin-bottom: 8px; }
+.ad-card li::marker { color: #c77d0a; font-weight: 700; }
+
+.ad-button { display: block; margin-top: 28px; padding: 14px; text-align: center; font-weight: 700; color: #fff;
+    background: #14544c; border-radius: 50px; text-decoration: none; }
+.ad-button:hover { background: #0e3f39; }
+.ad-button:focus-visible { outline: 3px solid #f2a93b; outline-offset: 2px; }
