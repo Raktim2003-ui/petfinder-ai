@@ -128,7 +128,7 @@ const genOtp = async (req, res) => {
         const result = await createAndSendOtp({
             name,
             email,
-            subject: 'PawFinds - Your OTP Code',
+            subject: 'PetFinds - Your OTP Code',
             text: (otp) =>
                 `Dear ${name},\n\nYour OTP code is: ${otp}\n\nIt will expire in 10 minutes.`,
         });
@@ -199,7 +199,7 @@ const forgotOtp = async (req, res) => {
         const result = await createAndSendOtp({
             name: exists.name,
             email,
-            subject: 'PawFinds - Reset Your Password',
+            subject: 'PetFinds - Reset Your Password',
             text: (otp) =>
                 `Dear ${exists.name},\n\nYou requested to reset your password. Your OTP code is: ${otp}\n\nPlease use this code within 10 minutes to reset your password.\n\nIf you did not request this, please ignore this email.`,
         });

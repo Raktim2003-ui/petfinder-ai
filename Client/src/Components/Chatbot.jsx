@@ -53,7 +53,7 @@ const Chatbot = () => {
         {isOpen && (
             <div className="box-border flex h-[min(480px,calc(100vh-100px))] w-[min(350px,calc(100vw-32px))] flex-col overflow-hidden rounded-3xl border border-solid border-[#d5e5e0] bg-white shadow-2xl">
             <div className="flex items-center justify-between bg-[#14544c] px-4 py-3.5 font-bold text-white">
-                <span><i className="fa fa-paw"></i> PawFinds Assistant</span>
+                <span><i className="fa fa-paw"></i> PetFinds Assistant</span>
                 <button type="button" aria-label="Close chat" className="cursor-pointer border-0 bg-transparent text-white" onClick={() => setIsOpen(false)}>✕</button>
             </div>
 

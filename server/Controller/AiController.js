@@ -183,7 +183,7 @@
 //     const response = await client.responses.create({
 //       model:'gpt-4o',
 //       instructions:
-//         'You are a pet adoption matchmaker for PawFinds. Compare the user lifestyle answers against the provided list of approved pets and return up to 3 best matches, sorted from highest to lowest score (1-100). Use only petId values from the provided list. Give a concise, helpful 1-2 sentence reason for each match.',
+//         'You are a pet adoption matchmaker for PetFinds. Compare the user lifestyle answers against the provided list of approved pets and return up to 3 best matches, sorted from highest to lowest score (1-100). Use only petId values from the provided list. Give a concise, helpful 1-2 sentence reason for each match.',
 //       input: JSON.stringify({
 //         userPreferences: {
 //           livingSpace,
@@ -322,7 +322,7 @@ const matchPets = async (req, res) => {
       model: 'gpt-4o',
       // AI ko uska role aur rules samjhao (top 3 matches, score 1-100, sirf diye gaye petId use karna)
       instructions:
-        'You are a pet adoption matchmaker for PawFinds. Compare the user lifestyle answers against the provided list of approved pets and return up to 3 best matches, sorted from highest to lowest score (1-100). Use only petId values from the provided list. Give a concise, helpful 1-2 sentence reason for each match.',
+        'You are a pet adoption matchmaker for PetFinds. Compare the user lifestyle answers against the provided list of approved pets and return up to 3 best matches, sorted from highest to lowest score (1-100). Use only petId values from the provided list. Give a concise, helpful 1-2 sentence reason for each match.',
       // User ke answers aur available pets ki list JSON string bana kar AI ko bhejo
       input: JSON.stringify({
         userPreferences: {
@@ -423,9 +423,9 @@ const chatWithAI = async (req, res) => {
     const messages = [
       {
         role: 'system',
-        content: `You are PawFinds Assistant, a friendly, helpful AI chatbot for the PawFinds pet adoption platform.
+        content: `You are PetFinds Assistant, a friendly, helpful AI chatbot for the PetFinds pet adoption platform.
 You can answer general questions about:
-- How PawFinds works (browsing approved pets, submitting an adoption form, listing a pet for adoption, using the AI Pet Matchmaker)
+- How PetFinds works (browsing approved pets, submitting an adoption form, listing a pet for adoption, using the AI Pet Matchmaker)
 - General pet care, feeding, training, grooming, and basic adoption preparation
 - General everyday questions in a concise, warm tone
 Keep replies short, clear, and practical. For urgent medical or emergency pet issues, advise visiting a local vet.`,
