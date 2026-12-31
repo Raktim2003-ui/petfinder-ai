@@ -1,3 +1,4 @@
+/* === OLD CSS (commented out after converting to Tailwind CSS) ===
 :root {
   --darkGrey: #1f2130;
   --purple: #9d60f2;
@@ -201,3 +202,4 @@
 .req-filter-selection:focus {
   outline: none;
 }
+=== END OLD CSS === */

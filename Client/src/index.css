@@ -1,3 +1,113 @@
+/* Google Fonts imported before Tailwind CSS (CSS spec requirement) */
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap');
+
+/* Tailwind CSS v4 entry point */
+@import "tailwindcss";
+
+/* Custom design tokens matching the original PetFinds normal CSS theme */
+@theme {
+  /* Core brand colors from App.css */
+  --color-brand-orange: #fea034;
+  --color-hover-orange: #ff9317;
+  --color-light-orange: rgb(231, 158, 75);
+  --color-text-grey: rgb(237, 233, 233);
+  --color-dark-grey: #1F2130;
+
+  /* Matchmaker palette from PetMatchmaker.css */
+  --color-pine: #17463d;
+  --color-mint: #e9f4ee;
+  --color-sun: #ffbe3d;
+  --color-coral: #d9512c;
+  --color-mm-ink: #1d2d29;
+  --color-mm-muted: #5b6d68;
+
+  /* Services & Pets palette from Services/PetsViewer CSS */
+  --color-teal-brand: #14544c;
+  --color-teal-hover: #0e3f39;
+  --color-teal-bg: #e6f2ee;
+  --color-teal-border: #b9d3cc;
+  --color-teal-card-border: #d5e5e0;
+  --color-teal-ink: #1d2b29;
+  --color-teal-muted: #526662;
+  --color-gold-badge: #f2a93b;
+  --color-gold-marker: #c77d0a;
+
+  /* Font families */
+  --font-oxygen: 'Oxygen', sans-serif;
+  --font-preah: 'Preahvihear', sans-serif;
+  --font-varela: 'Varela Round', sans-serif;
+  --font-baloo: 'Baloo 2', system-ui, sans-serif;
+  --font-nunito: 'Nunito', system-ui, sans-serif;
+  --font-bricolage: 'Bricolage Grotesque', sans-serif;
+  --font-nunito-sans: 'Nunito Sans', sans-serif;
+
+  /* Custom animations matching original @keyframes */
+  --animate-btn-bounce: petfinds-bounce 0.5s ease;
+  --animate-pic-bounce: petfinds-bounce 1s ease infinite;
+  --animate-fade-in-out: fadeInOut 3s ease-out;
+  --animate-slide-left: slideLeft 0.4s ease;
+  --animate-slide-right: slideRight 0.4s ease;
+  --animate-mm-spin: mm-spin 0.7s linear infinite;
+
+  @keyframes petfinds-bounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(20px); }
+    10% { opacity: 1; transform: translateY(0); }
+    90% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-20px); }
+  }
+
+  @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+  }
+
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(40px); }
+  }
+
+  @keyframes mm-spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* Base global rules preserved from original index.css & App.css */
+@layer base {
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+      monospace;
+  }
+}
+
+/* Hide scrollbar utility used on <body> in index.html */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect reduced motion preference for matchmaker spinner */
+@media (prefers-reduced-motion: reduce) {
+  .animate-mm-spin {
+    animation-duration: 2s;
+  }
+}
+
+/* === OLD CODE (original index.css before Tailwind CSS) ===
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -15,5 +125,4 @@ code {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
-
+=== END OLD CODE === */

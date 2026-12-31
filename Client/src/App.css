@@ -1,3 +1,4 @@
+/* === OLD CSS (commented out after converting to Tailwind CSS) ===
 @import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
 
 * {
@@ -1573,7 +1574,7 @@ body {
     transition: all 0.3s ease;
 }
 
-/* Login Sign */
+/ * Login Sign * /
 
 
 
@@ -1968,7 +1969,7 @@ body {
     }
 }
 
-/* 404Page.css */
+/ * 404Page.css * /
 .page-not-found-container {
     display: flex;
     flex-direction: column;
@@ -2130,3 +2131,4 @@ h3 {
 .recharts-wrapper {
     width: 100%;
 }
+=== END OLD CSS === */

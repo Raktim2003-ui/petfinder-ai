@@ -1,3 +1,4 @@
+/* === OLD CSS (commented out after converting to Tailwind CSS) ===
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap");
 
 .ad { width: 100%; max-width: 640px; margin: 0 auto 40px; text-align: center; font-family: "Nunito Sans", sans-serif; color: #1d2b29; }
@@ -16,3 +17,4 @@
     background: #14544c; border-radius: 50px; text-decoration: none; }
 .ad-button:hover { background: #0e3f39; }
 .ad-button:focus-visible { outline: 3px solid #f2a93b; outline-offset: 2px; }
+=== END OLD CSS === */
