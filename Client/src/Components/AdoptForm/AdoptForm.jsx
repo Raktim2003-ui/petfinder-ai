@@ -1,413 +1,148 @@
+/*
+  AdoptForm: the application a user fills in to adopt one pet.
+
+  HOW IT WORKS
+  1. PetsViewer opens this form in a popup when "Show interest" is clicked.
+     It passes two props: `pet` (the chosen pet) and `closeForm` (closes the popup).
+  2. The user fills in the fields. Each value is kept in the `form` state.
+  3. On Submit, handleSubmit checks the fields and sends them to POST /form/save.
+  4. A success or error message is shown.
+*/
 import React, { useState } from "react";
 import { useAuthContext } from "../../hooks/UseAuthContext";
 
-// Shared Tailwind styles for AdoptForm inputs and labels
-const labelCls = "font-varela mb-[3px] block font-bold text-brand-orange";
-const inputCls = "w-full max-w-[500px] rounded-[5px] border border-[#ccc] p-[10px]";
-const inputBoxCls = "mb-2 flex flex-col items-start";
-const popupOverlayCls =
-  "fixed top-0 left-0 z-[1000] flex h-full w-full items-center justify-center rounded-[5px] bg-black/50 shadow-[0_0_10px_rgba(0,0,0,0.2)]";
-const popupContentCls =
-  "max-w-[80%] overflow-x-hidden overflow-y-auto rounded-[5px] bg-white p-5 [overflow-wrap:break-word] shadow-[0_0_10px_rgba(0,0,0,0.2)]";
-const closeBtnCls =
-  "mt-[10px] cursor-pointer border-0 bg-[#ff1900] px-[15px] py-2 text-white";
+// Starting (empty) values, also used to clear the form after submitting
+const emptyForm = {
+  phoneNo: "",
+  livingSituation: "",
+  previousExperience: "",
+  familyComposition: "",
+};
 
-// Adoption application modal form submitted by users who want to adopt a specific pet
-function AdoptForm(props) {
-  const { user } = useAuthContext();
-  const [email, setEmail] = useState(user.email);
-  const [phoneNo, setPhoneNo] = useState("");
-  const [livingSituation, setLivingSituation] = useState("");
-  const [previousExperience, setPreviousExperience] = useState("");
-  const [familyComposition, setFamilyComposition] = useState("");
-  const [formError, setFormError] = useState(false);
-  const [emailError, setEmailError] = useState(false);
-  const [ErrPopup, setErrPopup] = useState(false);
-  const [SuccPopup, setSuccPopup] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+// Text fields: [state key, label shown to the user]
+const questions = [
+  ["livingSituation", "Where will the pet live?"],
+  ["previousExperience", "Previous pet experience"],
+  ["familyComposition", "Any other pets?"],
+];
 
-  // Validates required fields and submits the adoption application to POST /form/save
+// Shared Tailwind classes
+const labelCls = "flex flex-col gap-1.5 text-left font-bold";
+const inputCls =
+  "box-border w-full rounded-xl border border-solid border-[#b9d3cc] bg-white px-3.5 py-3 font-normal focus:outline-2 focus:outline-[#f2a93b]";
+const buttonCls =
+  "cursor-pointer rounded-full border-0 bg-[#14544c] px-5 py-3 font-bold text-white hover:bg-[#0e3f39] disabled:cursor-wait disabled:opacity-60";
+
+function AdoptForm({ pet, closeForm }) {
+  const { user } = useAuthContext(); // logged-in user: email and token
+  const [form, setForm] = useState(emptyForm); // what the user typed
+  const [error, setError] = useState(""); // message shown above the button
+  const [isSubmitting, setIsSubmitting] = useState(false); // true while sending
+  const [isSent, setIsSent] = useState(false); // true after success
+
+  // Saves each keystroke. Phone number keeps digits only, maximum 10.
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    const cleaned = name === "phoneNo" ? value.replace(/\D/g, "").slice(0, 10) : value;
+    setForm({ ...form, [name]: cleaned });
+  };
+
+  // Runs on Submit: validate, send to the server, show the result
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setEmailError(false);
+    e.preventDefault(); // stop the page from reloading
 
-    if (
-      !email ||
-      !phoneNo ||
-      !livingSituation ||
-      !previousExperience ||
-      !familyComposition
-    ) {
-      setFormError(true);
+    // 1. Check the fields
+    if (Object.values(form).some((value) => !value.trim())) {
+      setError("Please fill out all fields.");
+      return;
+    }
+    if (form.phoneNo.length !== 10) {
+      setError("Enter a 10-digit phone number.");
       return;
     }
 
+    setError("");
+    setIsSubmitting(true);
+
+    // 2. Send the application
     try {
-      setIsSubmitting(true);
-
       const response = await fetch(`${import.meta.env.VITE_API_URL}/form/save`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${user.token}`,
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${user.token}`,
         },
-        body: JSON.stringify({
-          email,
-          phoneNo,
-          livingSituation,
-          previousExperience,
-          familyComposition,
-          petId: props.pet._id,
-        }),
+        body: JSON.stringify({ ...form, email: user.email, petId: pet._id }),
       });
+      if (!response.ok) throw new Error("Request failed");
 
-      if (!response.ok) {
-        setErrPopup(true);
-        return;
-      } else {
-        setSuccPopup(true);
-      }
+      // 3. Success: clear the form and show the message
+      setForm(emptyForm);
+      setIsSent(true);
     } catch (err) {
-      setErrPopup(true);
       console.error(err);
-      return;
+      setError("Your application wasn’t sent. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
-
-    setEmailError(false);
-    setFormError(false);
-    setEmail("");
-    setPhoneNo("");
-    setLivingSituation("");
-    setPreviousExperience("");
-    setFamilyComposition("");
   };
 
+  // Success screen
+  if (isSent) {
+    return (
+      <div className="w-[min(440px,70vw)] p-4 text-center">
+        <h2 className="mb-3 text-2xl font-bold text-[#14544c]">Application sent</h2>
+        <p className="mb-5">We’ll contact you soon about {pet.name}.</p>
+        <button type="button" className={buttonCls} onClick={closeForm}>Done</button>
+      </div>
+    );
+  }
+
+  // Form screen (scrolls if it is taller than the window)
   return (
-    <div className="p-[50px] text-center">
-      <h2 className="font-varela mb-5 border-b-2 border-brand-orange pb-[10px] text-[32px] font-bold text-brand-orange">
-        Pet Adoption Application
-      </h2>
-      <div className="flex flex-col">
-        <div className="m-auto mb-[17px] flex h-[120px] w-[310px] flex-row justify-between border border-brand-orange">
-          <div>
-            <img
-              className="h-[120px] w-[150px] object-cover"
-              src={`${import.meta.env.VITE_API_URL}/images/${props.pet.filename}`}
-              alt={props.pet.name}
-            />
-          </div>
-          <div className="flex w-full flex-col justify-center px-[10px] py-[5px]">
-            <h2 className="font-varela my-[5px] text-center font-bold text-brand-orange">
-              {props.pet.name}
-            </h2>
-            <p className="font-varela text-brand-orange">
-              <b>Type:</b> {props.pet.type}
-            </p>
-            <p className="font-varela text-brand-orange">
-              <b>Age:</b> {props.pet.age}
-            </p>
-            <p className="font-varela text-brand-orange">
-              <b>Location:</b> {props.pet.location}
-            </p>
-          </div>
-        </div>
-
-        <div>
-          <form onSubmit={handleSubmit}>
-            <div className={inputBoxCls}>
-              <div className="flex w-full items-center justify-between">
-                <label className={labelCls}>Email:</label>
-                {emailError && (
-                  <p className="font-varela mb-[5px] text-[14px] text-[rgb(231,58,58)]">
-                    Please provide valid email address.
-                  </p>
-                )}
-              </div>
-              <input type="text" value={email} className={inputCls} />
-            </div>
-
-            <div className={inputBoxCls}>
-              <label className={labelCls}>Phone No.</label>
-              <input
-                type="text"
-                value={phoneNo}
-                onChange={(e) => setPhoneNo(e.target.value)}
-                className={inputCls}
-              />
-            </div>
-
-            <div className={inputBoxCls}>
-              <label className={labelCls}>Pet Living Situation:</label>
-              <input
-                type="text"
-                value={livingSituation}
-                onChange={(e) => setLivingSituation(e.target.value)}
-                className={inputCls}
-              />
-            </div>
-
-            <div className={inputBoxCls}>
-              <label className={labelCls}>Previous Pet Experience:</label>
-              <input
-                type="text"
-                value={previousExperience}
-                onChange={(e) => setPreviousExperience(e.target.value)}
-                className={inputCls}
-              />
-            </div>
-
-            <div className={inputBoxCls}>
-              <label className={labelCls}>Any Other Pets:</label>
-              <input
-                type="text"
-                value={familyComposition}
-                onChange={(e) => setFamilyComposition(e.target.value)}
-                className={inputCls}
-              />
-            </div>
-
-            {formError && (
-              <p className="mb-[10px] text-[1rem] text-[#ff0000]">Please fill out all fields.</p>
-            )}
-
-            <button
-              disabled={isSubmitting}
-              type="submit"
-              className="mb-5 inline-block cursor-pointer rounded-full border-0 bg-brand-orange px-4 py-[10px] font-bold text-white no-underline transition-all duration-500 hover:bg-hover-orange"
-            >
-              {isSubmitting ? 'Submitting' : 'Submit'}
-            </button>
-
-            {ErrPopup && (
-              <div className={popupOverlayCls}>
-                <div className={popupContentCls}>
-                  <h4>Oops!... Connection Error.</h4>
-                </div>
-                <button onClick={() => setErrPopup(!ErrPopup)} className={closeBtnCls}>
-                  Close <i className="fa fa-times ml-[5px]"></i>
-                </button>
-              </div>
-            )}
-
-            {SuccPopup && (
-              <div className={popupOverlayCls}>
-                <div className={popupContentCls}>
-                  <h4>
-                    Adoption Form of {props.pet.name} is Submitted; we'll get in touch with you soon for further process.
-                  </h4>
-                </div>
-                <button
-                  onClick={() => {
-                    setSuccPopup(!SuccPopup);
-                    props.closeForm();
-                  }}
-                  className={closeBtnCls}
-                >
-                  Close <i className="fa fa-times ml-[5px]"></i>
-                </button>
-              </div>
-            )}
-          </form>
+    <div className="max-h-[75vh] w-[min(440px,70vw)] overflow-y-auto p-1 text-[#1d2b29]">
+      {/* Summary of the chosen pet */}
+      <div className="mb-5 flex items-center gap-4 rounded-2xl bg-[#e6f2ee] p-3">
+        <img
+          className="h-20 w-20 shrink-0 rounded-full border-4 border-solid border-[#f2a93b] object-cover"
+          src={`${import.meta.env.VITE_API_URL}/images/${pet.filename}`}
+          alt={pet.name}
+        />
+        <div className="text-left">
+          <h2 className="text-xl font-bold text-[#14544c]">Adopt {pet.name}</h2>
+          <p className="text-sm"><b>Type:</b> {pet.type}</p>
+          <p className="text-sm"><b>Age:</b> {pet.age}</p>
+          <p className="text-sm"><b>Location:</b> {pet.area}</p>
         </div>
       </div>
+
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
+        <label className={labelCls}>
+          Email
+          <input type="email" value={user.email} readOnly className={inputCls} />
+        </label>
+
+        <label className={labelCls}>
+          Phone number
+          <input type="tel" inputMode="numeric" name="phoneNo" value={form.phoneNo} onChange={handleChange} className={inputCls} />
+        </label>
+
+        {/* The three text questions, created from the list above */}
+        {questions.map(([key, label]) => (
+          <label key={key} className={labelCls}>
+            {label}
+            <input name={key} value={form[key]} onChange={handleChange} className={inputCls} />
+          </label>
+        ))}
+
+        {error && <p role="alert" className="font-bold text-[#a3271c]">{error}</p>}
+
+        <button type="submit" className={buttonCls} disabled={isSubmitting}>
+          {isSubmitting ? "Submitting..." : "Submit application"}
+        </button>
+      </form>
     </div>
   );
 }
 
 export default AdoptForm;
-
-/* === OLD CODE (normal CSS version) ===
-import React, { useState } from "react";
-import { useAuthContext } from "../../hooks/UseAuthContext";
-
-function AdoptForm(props) {
-  const { user } = useAuthContext()
-  const [email, setEmail] = useState(user.email);
-  const [phoneNo, setPhoneNo] = useState("");
-  const [livingSituation, setLivingSituation] = useState("");
-  const [previousExperience, setPreviousExperience] = useState("");
-  const [familyComposition, setFamilyComposition] = useState("");
-  const [formError, setFormError] = useState(false);
-  const [emailError, setEmailError] = useState(false);
-  const [ErrPopup, setErrPopup] = useState(false);
-  const [SuccPopup, setSuccPopup] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setEmailError(false);
-
-    if (
-      !email ||
-      !phoneNo ||
-      !livingSituation ||
-      !previousExperience ||
-      !familyComposition
-    ) {
-      setFormError(true);
-      return;
-    }
-
-    try {
-
-      setIsSubmitting(true)
-
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/form/save`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${user.token}`
-        },
-        body: JSON.stringify({
-          email,
-          phoneNo,
-          livingSituation,
-          previousExperience,
-          familyComposition,
-          petId: props.pet._id
-        })
-      })
-
-      if (!response.ok) {
-        setErrPopup(true)
-        return;
-      } else {
-        setSuccPopup(true)
-      }
-    }
-    catch (err) {
-      setErrPopup(true)
-      console.error(err);
-      return;
-    } finally {
-      setIsSubmitting(false)
-
-    }
-
-    setEmailError(false);
-    setFormError(false);
-    setEmail("");
-    setPhoneNo("");
-    setLivingSituation("");
-    setPreviousExperience("");
-    setFamilyComposition("");
-  };
-
-  return (
-    <div className="custom-adopt-form-container">
-      <h2 className="custom-form-heading">Pet Adoption Application</h2>
-      <div className="form-pet-container">
-        <div className="pet-details">
-          <div className="pet-pic">
-            <img src={`${import.meta.env.VITE_API_URL}/images/${props.pet.filename}`} alt={props.pet.name} />
-          </div>
-          <div className="pet-info">
-            <h2>{props.pet.name}</h2>
-            <p>
-              <b>Type:</b> {props.pet.type}
-            </p>
-            <p>
-              <b>Age:</b> {props.pet.age}
-            </p>
-            <p>
-              <b>Location:</b> {props.pet.location}
-            </p>
-          </div>
-        </div>
-        <div className="form-div">
-          <form onSubmit={handleSubmit} className="custom-form">
-            <div className="custom-input-box">
-              <div className="email-not-valid">
-                <label className="custom-label">Email:</label>
-                {emailError && (
-                  <p>
-                    Please provide valid email address.
-                  </p>
-                )}
-              </div>
-              <input
-                type="text"
-                value={email}
-                className="custom-input"
-              />
-            </div>
-            <div className="custom-input-box">
-              <label className="custom-label">Phone No.</label>
-              <input
-                type="text"
-                value={phoneNo}
-                onChange={(e) => setPhoneNo(e.target.value)}
-                className="custom-input"
-              />
-            </div>
-            <div className="custom-input-box">
-              <label className="custom-label">Pet Living Situation:</label>
-              <input
-                type="text"
-                value={livingSituation}
-                onChange={(e) => setLivingSituation(e.target.value)}
-                className="custom-input"
-              />
-            </div>
-            <div className="custom-input-box">
-              <label className="custom-label">Previous Pet Experience:</label>
-              <input
-                type="text"
-                value={previousExperience}
-                onChange={(e) => setPreviousExperience(e.target.value)}
-                className="custom-input"
-              />
-            </div>
-            <div className="custom-input-box">
-              <label className="custom-label">Any Other Pets:</label>
-              <input
-                type="text"
-                value={familyComposition}
-                onChange={(e) => setFamilyComposition(e.target.value)}
-                className="custom-input"
-              />
-            </div>
-            {formError && (
-              <p className="error-message">Please fill out all fields.</p>
-            )}
-            <button disabled={isSubmitting} type="submit" className="custom-cta-button custom-m-b">
-              {isSubmitting ? 'Submitting' : 'Submit'}
-            </button>
-            {ErrPopup && (
-              <div className="popup">
-                <div className="popup-content">
-                  <h4>
-                    Oops!... Connection Error.
-                  </h4>
-                </div>
-                <button onClick={(e) => (setErrPopup(!ErrPopup))} className="close-btn">
-                  Close <i className="fa fa-times"></i>
-                </button>
-              </div>
-            )}
-            {SuccPopup && (
-              <div className="popup">
-                <div className="popup-content">
-                  <h4>
-                    Adoption Form of {props.pet.name} is Submitted; we'll get in touch with you soon for further process.
-                  </h4>
-                </div>
-                <button onClick={(e) => {
-                  setSuccPopup(!SuccPopup);
-                  props.closeForm();
-                }} className="close-btn">
-                  Close <i className="fa fa-times"></i>
-                </button>
-              </div>
-            )}
-          </form>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default AdoptForm;
-=== END OLD CODE === */

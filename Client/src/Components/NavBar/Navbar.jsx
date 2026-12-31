@@ -9,8 +9,8 @@ const navLinkClass = ({ isActive }) =>
   [
     "font-oxygen rounded-[20px] border-2 px-2 py-[5px] text-[15px] font-bold no-underline max-md:block",
     isActive
-      ? "border-hover-orange bg-hover-orange text-white shadow-[1.5px_1.5px_3px_var(--color-hover-orange)]"
-      : "border-white text-black hover:border-hover-orange hover:bg-hover-orange hover:text-white hover:shadow-[1.5px_1.5px_3px_var(--color-hover-orange)]",
+      ? "border-teal-hover bg-teal-hover text-white shadow-[1.5px_1.5px_3px_var(--color-teal-hover)]"
+      : "border-white text-black hover:border-teal-hover hover:bg-teal-hover hover:text-white hover:shadow-[1.5px_1.5px_3px_var(--color-teal-hover)]",
   ].join(" ");
 
 // Main sticky top navigation bar displayed on all authenticated pages
@@ -61,7 +61,7 @@ const Navbar = () => {
         <button
           type="button"
           onClick={handleLogout}
-          className="font-oxygen h-[42px] w-[100px] cursor-pointer rounded-[20px] border-2 border-brand-orange bg-brand-orange text-[15px] font-bold text-white shadow-[1.5px_1.5px_3px_var(--color-brand-orange)] transition-all duration-300 ease-in-out hover:scale-105 hover:animate-btn-bounce hover:border-hover-orange hover:bg-hover-orange hover:text-white hover:shadow-[2px_2px_5px_var(--color-hover-orange)]"
+          className="font-oxygen h-[42px] w-[100px] cursor-pointer rounded-[20px] border-2 border-brand-orange bg-brand-orange text-[15px] font-bold text-white shadow-[1.5px_1.5px_3px_var(--color-brand-orange)] transition-all duration-300 ease-in-out hover:scale-105 hover:animate-btn-bounce hover:border-teal-hover hover:bg-teal-hover hover:text-white hover:shadow-[2px_2px_5px_var(--color-teal-hover)]"
         >
           Logout
         </button>

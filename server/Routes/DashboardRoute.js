@@ -2,7 +2,8 @@ const express = require('express');
 const router = express.Router();
 const {userRegistration, petTypes} = require('../Controller/Dashboard')
 
-router.get('/user-registrations', userRegistration)
-router.get('/pet-types', petTypes)
+// Dashboard analytics routes
+router.get('/user-registrations', userRegistration)  // Total registered users ka count lane ke liye
+router.get('/pet-types', petTypes)   // Har pet type (Dog, Cat, etc.) ka count lane ke liye
 
 module.exports = router

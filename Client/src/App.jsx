@@ -12,6 +12,7 @@ import Profile from "./Components/Profile/Profile";
 import Auth from "./Components/Auth/Auth";
 import PetMatchmaker from './Components/NavBar/PetMatchmaker';
 import { useAuthContext } from './hooks/UseAuthContext';
+import Chatbot from "./Components/Chatbot";
 // Old CSS import (replaced by Tailwind CSS in index.css):
 // import "./App.css";
 import FourOhFourPage from "./Components/404/FourOhFourPage";
@@ -36,6 +37,9 @@ const App = () => {
   const { user } = useAuthContext();
 
   return (
+    <>
+      <Chatbot/>
+    
     <Router>
       <Routes>
         <Route
@@ -122,6 +126,7 @@ const App = () => {
         />
       </Routes>
     </Router>
+    </>
   );
 };
 

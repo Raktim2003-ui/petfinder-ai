@@ -1,31 +1,52 @@
-const mongoose = require('mongoose')
-const Schema = mongoose.Schema
+// old
 
-const adoptFormSchema = new Schema({
-    email: {
-        type: String,
-        required: true
-    },
-    phoneNo: {
-        type: String,
-        required: true
-    },
-    livingSituation: {
-        type: String,
-        required: true
-    },
-    previousExperience: {
-        type: String,
-        required: true
-    },
-    familyComposition: {
-        type: String,
-        required: true
-    },
-    petId: {
-        type: String,
-        required: true
-    }
-}, { timestamps: true})
+// const mongoose = require('mongoose')
+// const Schema = mongoose.Schema
 
-module.exports = mongoose.model('AdoptForm', adoptFormSchema)
+// const adoptFormSchema = new Schema({
+//     email: {
+//         type: String,
+//         required: true
+//     },
+//     phoneNo: {
+//         type: String,
+//         required: true
+//     },
+//     livingSituation: {
+//         type: String,
+//         required: true
+//     },
+//     previousExperience: {
+//         type: String,
+//         required: true
+//     },
+//     familyComposition: {
+//         type: String,
+//         required: true
+//     },
+//     petId: {
+//         type: String,
+//         required: true
+//     }
+// }, { timestamps: true})
+
+// module.exports = mongoose.model('AdoptForm', adoptFormSchema)
+
+
+// new
+
+const mongoose = require('mongoose');
+
+const adoptFormSchema = new mongoose.Schema(
+    {
+        email: { type: String, required: true },
+        phoneNo: { type: String, required: true },
+        livingSituation: { type: String, required: true },
+        previousExperience: { type: String, required: true },
+        familyComposition: { type: String, required: true },
+        petId: { type: String, required: true },
+    },
+    { timestamps: true }
+);
+
+module.exports = mongoose.model('AdoptForm', adoptFormSchema);
